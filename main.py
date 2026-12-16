@@ -10,6 +10,8 @@ def validate_line(line):
         raise ValueError("entry must be a single line")
     if line != line.strip() or not line.strip():
         raise ValueError("entry must not be blank or padded")
+    if "2030" not in line:
+        raise ValueError("entry must be a prediction about 2030")
     line.encode("utf-8")
     return line
 
